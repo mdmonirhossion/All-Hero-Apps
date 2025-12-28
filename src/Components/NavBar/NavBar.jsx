@@ -93,7 +93,7 @@ const NavBar = () => {
           {/* --- Navbar End: Contribute Button --- */}
           <div className="navbar-end">
             <Link
-              to="https://github.com/HasanLabib?tab=repositories"
+              to="https://github.com/mdmonirhossion"
               target="_blank"
               rel="noopener noreferrer"
               className="btn h-auto min-h-0 py-2.5 px-5 bg-slate-900 hover:bg-slate-800 text-white border-none rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2"
