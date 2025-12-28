@@ -1,57 +1,93 @@
 import React from "react";
-import { Link, NavLink } from "react-router";
-import { FaSquareXTwitter, FaFacebookF, FaInstagram} from "react-icons/fa6";
+import { Link } from "react-router";
+import { FaSquareXTwitter, FaFacebookF, FaInstagram } from "react-icons/fa6";
+
 const socialLinks = [
   {
     name: "Twitter",
     url: "https://twitter.com",
     icon: <FaSquareXTwitter />,
-    },
-    { name: "Facebook", url: "https://facebook.com", icon: <FaFacebookF /> },
-    { name: "Instagram", url: "https://instagram.com", icon: <FaInstagram /> },
+    color: "hover:bg-sky-500", // Custom hover colors
+  },
+  {
+    name: "Facebook",
+    url: "https://facebook.com",
+    icon: <FaFacebookF />,
+    color: "hover:bg-blue-600",
+  },
+  {
+    name: "Instagram",
+    url: "https://instagram.com",
+    icon: <FaInstagram />,
+    color: "hover:bg-pink-600",
+  },
 ];
+
 const Footer = () => {
   return (
-    <>
-      <div className="max-w-screen md:max-w-[calc(100vw-4rem)] lg:max-w-[calc(100vw-10rem)]  mx-auto w-full">
-        <footer className="footer sm:footer-horizontal text-neutral-content p-10 flex justify-between items-center">
-          <aside className="flex items-center gap-1">
-            <figure>
+    <footer className="w-full bg-slate-950 pt-16 pb-8 border-t border-slate-900">
+      <div className="container mx-auto px-6 md:px-12">
+        
+        {/* Main Footer Content */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-0">
+          
+          {/* Brand / Logo Section */}
+          <div className="flex items-center gap-3 group cursor-pointer">
+            <div className="bg-white/5 p-2 rounded-lg group-hover:bg-white/10 transition-colors">
               <img
                 src="../logo.png"
-                alt="logo"
-                className="w-10 h-10 object-cover"
+                alt="HERO.IO Logo"
+                className="w-8 h-8 md:w-10 md:h-10 object-contain"
               />
-            </figure>
+            </div>
             <Link
-              to={`/`}
-              className=" bg-gradient-to-br from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent border-none xl font-bold"
+              to="/"
+              className="text-2xl font-black tracking-wide bg-gradient-to-r from-violet-500 to-fuchsia-500 bg-clip-text text-transparent hover:to-violet-400 transition-all"
             >
               HERO.IO
             </Link>
-          </aside>
-          <nav>
-            <h6 className="footer-title">Social Links</h6>
-            <div className="grid grid-flow-col gap-4">
+          </div>
+
+          {/* Social Links Section */}
+          <div className="flex flex-col items-center md:items-end gap-4">
+            <span className="text-sm font-semibold text-slate-500 uppercase tracking-wider">
+              Follow Us
+            </span>
+            <div className="flex gap-4">
               {socialLinks.map((link, index) => (
                 <Link
                   key={index}
                   to={link.url}
                   target="_blank"
-                  className="text-2xl hover:text-[#632EE3]"
+                  rel="noopener noreferrer"
+                  className={`w-10 h-10 flex items-center justify-center rounded-full bg-slate-900 text-slate-400 transition-all duration-300 hover:text-white hover:-translate-y-1 ${link.color}`}
+                  aria-label={link.name}
                 >
-                  {link.icon}
+                  <span className="text-xl">{link.icon}</span>
                 </Link>
               ))}
             </div>
-          </nav>
-        </footer>
-        <hr className="my-10 text-gray-100 opacity-20" />
-        <p className="text-sm text-white text-center my-10">
-          Copyright © 2025 HERO.IO. All rights reserved.
-        </p>
+          </div>
+
+        </div>
+
+        {/* Divider */}
+        <div className="w-full h-px bg-slate-800 my-8 md:my-10"></div>
+
+        {/* Copyright Section */}
+        <div className="flex flex-col md:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+          <p className="text-center md:text-left">
+            &copy; {new Date().getFullYear()} HERO.IO. All rights reserved.
+          </p>
+          
+          <div className="flex gap-6">
+            <Link to="/privacy" className="hover:text-slate-300 transition-colors">Privacy</Link>
+            <Link to="/terms" className="hover:text-slate-300 transition-colors">Terms</Link>
+          </div>
+        </div>
+
       </div>
-    </>
+    </footer>
   );
 };
 

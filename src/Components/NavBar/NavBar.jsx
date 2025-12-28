@@ -1,76 +1,40 @@
-import React, { useRef } from "react";
+import React from "react";
 import { FaGithub } from "react-icons/fa";
-import { Link, NavLink, useLocation } from "react-router";
+import { Link, NavLink } from "react-router";
 
-const List = ["Home", "Apps", "Installation"];
-const ListLink = ["/", "/apps", "/installed"];
+// Combined data for easier management
+const navLinks = [
+  { name: "Home", path: "/" },
+  { name: "Apps", path: "/apps" },
+  { name: "Installation", path: "/installed" },
+];
+
 const NavBar = () => {
-  // const ref = useRef();
-  // const ref1 = useRef();
-  // const ref2 = useRef();
-  // const refs = [ref, ref1, ref2];
-  // const refdrop = useRef();
-  // const refdrop2 = useRef();
-  // const refdrop3 = useRef();
-  // const refsdrop = [refdrop, refdrop2, refdrop3];
+  // Common class for active/inactive links to keep JSX clean
+  const getLinkClasses = ({ isActive }) =>
+    isActive
+      ? "bg-violet-50 text-violet-700 font-bold px-4 py-2 rounded-lg transition-all"
+      : "text-slate-600 hover:text-violet-600 hover:bg-slate-50 font-medium px-4 py-2 rounded-lg transition-all";
 
-  // const handleToggle = (index) => {
-  //   refs.forEach((ref) => {
-  //     if (
-  //       ref.current.classList.contains("bg-blue-500") &&
-  //       ref.current.classList.contains("text-white")
-  //     ) {
-  //       ref.current.classList.remove("bg-blue-500");
-  //       ref.current.classList.remove("text-white");
-  //     }
-  //   });
-  //   refs[index].current.classList.add("bg-blue-500");
-  //   console.log(refs[index].current);
-  //   refs[index].current.classList.add("text-white");
-  // };
-  // const handleToggleHome = () => {
-  //   refs.forEach((ref) => {
-  //     ref.current.classList.remove("bg-blue-500");
-  //     ref.current.classList.remove("text-white");
-  //   });
-  //   refs[0].current.classList.add("bg-blue-500");
-  //   refs[0].current.classList.add("text-white");
-  //   refdrop.forEach((ref) => {
-  //     ref.current.classList.remove("bg-blue-500");
-  //     ref.current.classList.remove("text-white");
-  //   });
-  //   refsdrop[0].current.classList.add("bg-blue-500");
-  //   refsdrop[0].current.classList.add("text-white");
-  // };
-
-  // const handleToggleDrop = (index) => {
-  //   refsdrop.forEach((ref) => {
-  //     if (
-  //       ref.current.classList.contains("bg-blue-500") &&
-  //       ref.current.classList.contains("text-white")
-  //     ) {
-  //       ref.current.classList.remove("bg-blue-500");
-  //       ref.current.classList.remove("text-white");
-  //     }
-  //   });
-  //   refsdrop[index].current.classList.add("bg-blue-500");
-  //   console.log(refsdrop[index].current);
-  //   refsdrop[index].current.classList.add("text-white");
-  // };
   return (
-    <div>
-      <div className="bg-base-100 shadow-sm">
-        <div className=" navbar max-w-screen md:max-w-[calc(100vw-4rem)] lg:max-w-[calc(100vw-10rem)] mx-auto w-full">
-          <div className="navbar-start">
-            <div className="dropdown">
+    <div className="sticky top-0 z-50 w-full">
+      <div className="bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div className="navbar container mx-auto px-4 lg:px-8 py-2">
+          
+          {/* --- Navbar Start: Mobile Menu & Logo --- */}
+          <div className="navbar-start gap-2">
+            
+            {/* Mobile Dropdown */}
+            <div className="dropdown lg:hidden">
               <div
                 tabIndex={0}
                 role="button"
-                className="btn btn-ghost lg:hidden"
+                className="btn btn-ghost btn-circle text-slate-600 hover:bg-slate-100"
+                aria-label="Open Menu"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
-                  className="h-5 w-5"
+                  className="h-6 w-6"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -78,70 +42,67 @@ const NavBar = () => {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth="2"
+                    strokeWidth="2.5"
                     d="M4 6h16M4 12h8m-8 6h16"
                   />
                 </svg>
               </div>
               <ul
                 tabIndex={0}
-                className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+                className="menu menu-sm dropdown-content bg-white rounded-xl z-[1] mt-3 w-52 p-3 shadow-xl border border-slate-100"
               >
-                {List.map((item, index) => (
-                  <li key={index} className={`${index}`}>
-                    <NavLink
-                      className={({ isActive }) =>
-                        isActive ? "bg-blue-500 text-white" : ""
-                      }
-                      to={`${ListLink[index]}`}
-                    >
-                      {item}
+                {navLinks.map((item, index) => (
+                  <li key={index} className="mb-1">
+                    <NavLink to={item.path} className={getLinkClasses}>
+                      {item.name}
                     </NavLink>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="flex items-center gap-1">
-              <figure>
+
+            {/* Logo Section */}
+            <Link to="/" className="flex items-center gap-2 group">
+              <div className="relative">
+                <div className="absolute inset-0 bg-violet-400 blur-lg opacity-20 group-hover:opacity-40 transition-opacity"></div>
                 <img
                   src="../logo.png"
-                  alt="logo"
-                  className="max-w-10 h-10 object-cover"
+                  alt="HERO.IO Logo"
+                  className="relative w-9 h-9 object-contain"
                 />
-              </figure>
-              <Link
-                to={`/`}
-                className="btn bg-gradient-to-br from-[#632EE3] to-[#9F62F2] bg-clip-text text-transparent border-none xl font-bold"
-              >
+              </div>
+              <span className="text-xl md:text-2xl font-black tracking-tight bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
                 HERO.IO
-              </Link>
-            </div>
+              </span>
+            </Link>
           </div>
 
+          {/* --- Navbar Center: Desktop Menu --- */}
           <div className="navbar-center hidden lg:flex">
-            <ul className="menu menu-horizontal px-1">
-              {List.map((item, index) => (
-                <li key={index} className={`${index}`}>
-                  <NavLink
-                    className={({ isActive }) =>
-                      isActive ? "bg-blue-500 text-white" : ""
-                    }
-                    to={`${ListLink[index]}`}
-                  >
-                    {item}
+            <ul className="flex items-center gap-1">
+              {navLinks.map((item, index) => (
+                <li key={index}>
+                  <NavLink to={item.path} className={getLinkClasses}>
+                    {item.name}
                   </NavLink>
                 </li>
               ))}
             </ul>
           </div>
+
+          {/* --- Navbar End: Contribute Button --- */}
           <div className="navbar-end">
             <Link
-              to={`https://github.com/HasanLabib?tab=repositories`}
-              className="btn bg-gradient-to-br from-[#632EE3] to-[#9F62F2] text-white border-none flex"
+              to="https://github.com/HasanLabib?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn h-auto min-h-0 py-2.5 px-5 bg-slate-900 hover:bg-slate-800 text-white border-none rounded-full shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 flex items-center gap-2"
             >
-              <FaGithub className="mr-1 md:mr-2" /> <p>Contribute</p>
+              <FaGithub className="text-lg" />
+              <span className="hidden md:inline font-semibold text-sm">Contribute</span>
             </Link>
           </div>
+
         </div>
       </div>
     </div>

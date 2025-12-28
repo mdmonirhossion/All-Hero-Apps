@@ -1,38 +1,48 @@
+import { useEffect, useState, useMemo } from "react";
 import axios from "axios";
-import { useEffect, useState } from "react";
+
 const useAppHook = () => { 
-    const [apps, setApps] = useState([]);
-    const [error, setError] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const [allApps, setAllApps] = useState([]);
+    const [apiError, setApiError] = useState(null);
+    const [isLoading, setIsLoading] = useState(true);
+
     useEffect(() => {
-        const fetchApps = async () => {
+        const fetchData = async () => {
+            setIsLoading(true);
             try {
-                setLoading(true);
-                const response = await axios.get("../app.json");
-                console.log(response.data);
-                setApps(response.data);
-            } catch (error) {
-                console.error("Error fetching apps:", error);
-                setError(error);
+                // Fetching data from the local JSON file
+                const { data } = await axios.get("../app.json");
+                setAllApps(data || []); 
+            } catch (err) {
+                console.error("Failed to load application data:", err);
+                setApiError(err);
             } finally {
+                // Artificial delay preserved from original logic
                 setTimeout(() => {
-                    setLoading(false);
+                    setIsLoading(false);
                 }, 1000);
             }
         };
-        fetchApps();
+
+        fetchData();
     }, []);
 
-    const [topApps, setTopApps] = useState([]);
-    useEffect(() => {
-        if (apps.length > 0) {
-            const sortedApps = [...apps].sort(
-              (a, b) => b.downloads_millions - a.downloads_millions
-            );
-            setTopApps(sortedApps.slice(0, 8));
-        }
-    }, [apps]);
+    // Optimization: Derive topApps using useMemo instead of a second useEffect.
+    // This prevents the component from rendering twice unnecessarily.
+    const topApps = useMemo(() => {
+        if (!allApps.length) return [];
+        
+        return [...allApps]
+            .sort((a, b) => b.downloads_millions - a.downloads_millions)
+            .slice(0, 8);
+    }, [allApps]);
 
-    return { apps, error, loading, topApps };
+    return { 
+        apps: allApps, 
+        error: apiError, 
+        loading: isLoading, 
+        topApps 
+    };
 }
+
 export default useAppHook;
